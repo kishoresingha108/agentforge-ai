@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.py[cod]
+data/
+*.db
+*.db-wal
+*.db-shm
+.env
+.pytest_cache/
+.DS_Store
+
+# Never stage manually downloaded OAuth credential files.
+client_secret*.json
+oauth.json

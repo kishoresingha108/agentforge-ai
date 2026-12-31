@@ -1,0 +1,12 @@
+services:
+  agentforge:
+    build: .
+    ports:
+      - "127.0.0.1:8002:8000"
+    volumes:
+      - agentforge_data:/app/data
+    environment:
+      AGENTFORGE_DB: /app/data/agentforge.db
+    restart: unless-stopped
+volumes:
+  agentforge_data:

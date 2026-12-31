@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="AgentForge AI — local-first software engineering workspace">
+  <title>AgentForge AI | Engineering workspace</title>
+  <link rel="stylesheet" href="/static/style.css?v=050">
+  <script defer src="/static/app.js?v=050"></script>
+</head>
+<body>
+  <div id="auth-screen" class="auth-screen">
+  <section class="auth-story">
+    <div class="brand auth-brand"><span class="logo-mark">AF</span><span>AgentForge <small>AI</small></span></div>
+    <div class="auth-orbits" aria-hidden="true"><i></i><i></i><i></i><div class="auth-core">AF</div></div>
+    <div class="auth-story-copy"><h1>Build better software.<br> Together with AI.</h1><p>Plan, generate, inspect and validate code in your private engineering workspace.</p><div class="auth-benefits"><span>✓ Local-first model orchestration</span><span>✓ Isolated project history</span><span>✓ Traceable validation and review</span></div></div>
+    <div class="auth-footer">AgentForge AI · Engineering workspace</div>
+  </section>
+  <section class="auth-main">
+    <div class="auth-card">
+      <div class="eyebrow">YOUR WORKSPACE</div>
+      <h1 id="auth-heading">Welcome back</h1>
+      <p id="auth-subtitle">Sign in to continue to AgentForge.</p>
+      <div id="oauth-options">
+        <button id="google-signin" class="oauth-button" type="button" disabled><span class="google-mark">G</span> Continue with Google</button>
+        <button id="github-signin" class="oauth-button" type="button" disabled><span class="github-mark">◈</span> Continue with GitHub</button>
+        <small id="oauth-availability" class="muted">Checking identity providers...</small>
+        <div class="auth-divider"><span>or sign in with email</span></div>
+      </div>
+      <form id="auth-form">
+        <label id="auth-name-field" hidden>Full name<input id="auth-name" maxlength="80" autocomplete="name" placeholder="Your name"></label>
+        <label id="auth-email-field">Email address<input id="auth-email" type="email" maxlength="254" autocomplete="email" placeholder="you@example.com"></label>
+        <label id="auth-password-field">Password<div class="password-wrap"><input id="auth-password" type="password" maxlength="128" autocomplete="current-password" placeholder="Enter your password"><button id="toggle-password" type="button" class="text-button">Show</button></div></label>
+        <div class="auth-form-meta"><button type="button" id="forgot-password" class="text-button">Forgot password?</button></div>
+        <p id="auth-error" class="error" role="alert"></p><p id="auth-info" class="auth-info" role="status"></p>
+        <button id="auth-submit" class="primary auth-submit" type="submit">Sign in →</button>
+      </form>
+      <p class="auth-switch"><span id="auth-switch-label">New to AgentForge?</span> <button id="auth-switch" class="text-button" type="button">Create an account</button></p>
+      <p class="auth-privacy">Local account data stays on this machine. OAuth requires provider configuration.</p>
+    </div>
+  </section>
+</div>
+<div class="shell" id="app-shell" hidden>
+    <aside class="sidebar">
+      <a class="brand" href="/" aria-label="AgentForge home"><span class="logo-mark">AF</span><span>AgentForge <small>AI</small></span></a>
+      <div class="nav-block">
+        <span class="nav-label">WORKSPACE</span>
+        <button class="nav active" data-view="overview"><span class="nav-icon">◫</span> Overview</button>
+        <button class="nav" data-view="history"><span class="nav-icon">◷</span> Run history <span id="nav-count" class="nav-count">0</span></button>
+        <button class="nav" data-view="agents"><span class="nav-icon">◇</span> Agent pipeline</button>
+      </div>
+      <div class="nav-block">
+        <span class="nav-label">ACCOUNT</span>
+        <button class="nav" data-view="settings"><span class="nav-icon">⚙</span> Account settings</button>
+      </div>
+      <div class="nav-block">
+        <span class="nav-label">RESOURCES</span>
+        <a class="nav" href="/docs" target="_blank" rel="noopener"><span class="nav-icon">⌘</span> API reference <span class="external">↗</span></a>
+      </div>
+      <div class="sidebar-bottom"><div class="local-status"><span class="dot" id="server-dot"></span><div><strong id="server-label">Connecting</strong><small>Local environment</small></div></div><div class="version">AgentForge v0.5.0</div></div>
+    </aside>
+    <main>
+      <header class="topbar"><span class="breadcrumb">Workspace <span>/</span> <strong id="page-name">Overview</strong></span><div class="top-actions"><button id="verify-email" class="text-button" hidden>Verify email</button><div class="account-menu"><span class="user-initial" id="user-initial">U</span><span id="user-name"></span><button id="logout" class="text-button" title="Sign out">Sign out</button></div><button class="subtle" id="theme-toggle" title="Toggle theme" aria-label="Toggle theme">☀</button><button class="primary" id="new-run">＋ New run</button></div></header>
+      <div class="content">
+        <section id="overview-view">
+          <div class="hero"><div><div class="eyebrow"><span class="dot"></span> LOCAL-FIRST ENGINEERING</div><h1>Build with an agent team.</h1><p>Collaborate with five local AI-powered engineering roles, from specification to reviewed source.</p></div><div class="hero-art" aria-hidden="true"><div class="orb orb-one"></div><div class="orb orb-two"></div><div class="orb orb-three"></div><div class="hero-center">AF</div><span class="floating f1">PLAN</span><span class="floating f2">BUILD</span><span class="floating f3">REVIEW</span></div></div>
+          <div class="metrics"><div class="metric"><span>Total runs</span><strong id="metric-all">0</strong><small>Across workspaces</small></div><div class="metric"><span>In progress</span><strong id="metric-running">0</strong><small>Queued or processing</small></div><div class="metric"><span>Awaiting review</span><strong id="metric-review">0</strong><small>Human approval needed</small></div><div class="metric"><span>Approved</span><strong id="metric-approved">0</strong><small>Ready to export</small></div></div>
+          <div class="section-heading"><div><h2>Engineering workflow</h2><p>Every step records its evidence.</p></div><button class="text-button" data-view="agents">Explore agents →</button></div>
+          <div id="mini-pipeline" class="mini-pipeline"></div>
+          <div class="section-heading"><div><h2>Recent runs</h2><p>Open a workspace to inspect its files and report.</p></div><button class="text-button" data-view="history">View all →</button></div>
+          <div class="panel" id="recent-runs"></div>
+        </section>
+        <section id="history-view" hidden>
+          <div class="section-heading large"><div><h1>Run history</h1><p>Persistent workspace logs and approvals.</p></div><input id="search-runs" placeholder="Search workspaces" aria-label="Search workspaces"></div><div class="panel" id="all-runs"></div>
+        </section>
+        <section id="agents-view" hidden>
+          <div class="section-heading large"><div><h1>Agent pipeline</h1><p>Five specialized roles exchange structured results. Review mode preserves your source.</p></div></div>
+          <div id="agent-cards" class="agent-cards"></div><div class="panel policy"><h2>Execution policy</h2><p>Static mode does not execute code. Optional Docker testing requires operator enablement and explicit consent per workspace. Syntax and security checks are limited; approval requires mandatory checks to pass. Offline mode builds templates. Ollama mode uses separate role-specific calls, advisory reviews and at most one repair attempt.</p></div>
+        </section>
+        <section id="settings-view" hidden>
+          <div class="section-heading large"><div><h1>Account settings</h1><p>Manage your profile and sign-in methods.</p></div></div>
+          <p id="settings-message" class="auth-info" role="status"></p>
+          <div class="settings-grid">
+            <form class="panel settings-panel" id="profile-form">
+              <h2>Profile</h2>
+              <label>Full name<input id="profile-name" maxlength="80" minlength="2" required autocomplete="name"></label>
+              <label>Email address<input id="profile-email" readonly type="email"></label>
+              <small id="profile-verified" class="muted"></small>
+              <button class="primary" type="submit" id="profile-save">Save profile</button>
+            </form>
+            <section class="panel settings-panel">
+              <h2>Connected accounts</h2>
+              <p class="muted">Link providers to this workspace. Sign in again before changing account security settings. The provider must have the same verified email.</p>
+              <div class="provider-row"><div><strong><span class="google-mark">G</span> Google</strong><small id="google-link-status" class="muted"></small></div><button class="secondary" id="link-google">Connect Google</button></div>
+              <div class="provider-row"><div><strong><span class="github-mark">◈</span> GitHub</strong><small id="github-link-status" class="muted"></small></div><button class="secondary" id="link-github">Connect GitHub</button></div>
+            </section>
+            <form class="panel settings-panel" id="password-form">
+              <h2 id="password-heading">Password</h2>
+              <label id="current-password-field">Current password<input id="current-password" type="password" autocomplete="current-password" maxlength="128"></label>
+              <label>New AgentForge password<input id="new-password" type="password" autocomplete="new-password" minlength="12" maxlength="128" required></label>
+              <small class="muted">At least 12 characters. Never use your Google or GitHub password. Existing sessions are revoked after a change.</small>
+              <button class="primary" id="password-save" type="submit">Save password</button>
+            </form>
+          </div>
+        </section>
+        <section id="detail-view" hidden>
+          <button id="back" class="text-button">← All workspaces</button>
+          <div class="section-heading large"><div><div class="eyebrow" id="run-meta"></div><h1 id="run-title"></h1><p id="run-prompt"></p></div><span class="badge" id="run-status"></span></div>
+          <div class="panel workflow-panel"><div class="section-heading"><div><h2>Agent execution</h2><p id="workflow-summary">Waiting for agents.</p></div><span class="muted" id="token-usage"></span></div><div id="run-pipeline" class="mini-pipeline"></div></div>
+          <div class="detail-grid">
+            <div class="panel code-panel"><div class="panel-head"><h2>Workspace files</h2><span class="muted" id="file-count"></span></div><div class="code-layout"><div id="file-list" class="file-list"></div><div class="code-content"><div class="code-head"><span id="file-name">Select a file</span><button id="copy-code" class="text-button" disabled>Copy</button></div><pre id="file-code" tabindex="0">No source loaded.</pre></div></div></div>
+            <div class="panel event-panel"><div class="panel-head"><h2>Activity log</h2><span class="dot"></span></div><div id="activity" class="activity"></div></div>
+          </div>
+          <div id="model-panel" class="panel report-panel" hidden><div class="panel-head"><h2>Model telemetry &amp; agent handoffs</h2><span id="model-call-count" class="muted"></span></div><div id="model-report"></div></div>
+          <div class="panel report-panel"><div class="panel-head"><h2>Review report</h2><span id="recommendation" class="badge"></span></div><div id="report-content"></div></div>
+          <div class="panel approval-panel" id="approval-panel" hidden><div><h2>Human approval</h2><p id="approval-description">Inspect source and report before deciding. Approval enables ZIP export or explicit GitHub publishing, not execution.</p><input id="approval-note" placeholder="Optional review note" maxlength="500"></div><div class="decision-buttons"><button id="reject" class="secondary">Reject</button><button id="approve" class="primary">Approve &amp; unlock sharing</button></div></div>
+          <div id="export-panel" class="panel approval-panel" hidden><div><h2>Approved workspace</h2><p id="approved-note"></p><p>Download source and evidence, or publish reviewed source to a new GitHub branch.</p></div><div class="decision-buttons"><a class="secondary" id="download-run">↓ Export ZIP</a><button class="primary" id="publish-open">Publish to GitHub →</button></div></div>
+          <div id="publish-history" class="panel publish-history" hidden><div class="panel-head"><h2>GitHub publications</h2><span class="muted">New branches only</span></div><div id="publication-list"></div></div>
+        </section>
+        <footer>AgentForge AI · Local development edition <span>Runtime testing is opt-in and isolated.</span></footer>
+      </div>
+    </main>
+  </div>
+  <dialog id="new-dialog">
+    <form id="new-form">
+      <div class="dialog-head"><div><h2>New workspace</h2><p>Define a task for your engineering agents.</p></div><button type="button" class="subtle" id="close-dialog" aria-label="Close">×</button></div>
+      <label>Workspace title<input id="title" maxlength="80" required placeholder="e.g. Inventory API"></label>
+      <label>Task type<select id="mode"><option value="build">Generate a starter project</option><option value="review">Review existing source</option></select></label>
+      <label>Requirements<textarea id="prompt" rows="3" maxlength="6000" required placeholder="Describe the objective, constraints and desired features."></textarea></label>
+      <div class="form-grid"><label id="build-fields">Starter type<select id="template"><option value="api">Python FastAPI service</option><option value="cli">Python CLI tool</option></select></label><label>Execution mode<select id="provider"><option value="ollama">Ollama • multi-agent AI</option><option value="offline">Offline • deterministic</option></select></label></div>
+      <label id="model-field">Ollama model<input id="model" list="installed-models" maxlength="100" value="qwen2.5-coder:7b"><datalist id="installed-models"></datalist><small id="model-status">Checking installed models…</small><button class="text-button" type="button" id="refresh-models">↻ Refresh models</button></label>
+      <div id="review-fields" hidden><label>Source files <small>Choose up to 30 text files (Python, JSON, Markdown, etc.).</small><input type="file" id="source-upload" multiple></label><label>Or paste a Python file<textarea id="source-code" rows="5" placeholder="def example(): ..."></textarea></label><small>Uploaded files are preserved. AI mode sends source excerpts to your configured model. Avoid credentials and sensitive code.</small></div>
+      <label class="test-consent"><input type="checkbox" id="run-tests" disabled><span>Run unit tests in isolated Docker container<small id="sandbox-status">Checking availability…</small></span></label><p class="form-hint" id="mode-hint">Offline mode creates a generic starter and embeds your requirements in its README. For custom generation, select Ollama.</p>
+      <p role="alert" id="form-error" class="error"></p><div class="dialog-buttons"><button type="button" class="secondary" id="cancel-dialog">Cancel</button><button type="submit" id="submit-run" class="primary">Launch agents →</button></div>
+    </form>
+  </dialog>
+  <dialog id="publish-dialog">
+    <form id="publish-form">
+      <div class="dialog-head"><div><h2>Publish to GitHub</h2><p id="publish-workspace"></p></div><button type="button" class="subtle" id="publish-close" aria-label="Close">×</button></div>
+      <div class="publish-notice"><strong>New branch, not main</strong><p>Use a new repository initialized with a README. Existing README and .gitignore may be replaced on the new branch only. No default branch update, pull request or merge is performed automatically.</p></div>
+      <label>Target repository<input id="publish-repository" required maxlength="140" placeholder="your-username/project-name" autocomplete="off" spellcheck="false"></label>
+      <label>Fine-grained GitHub access token<input id="publish-token" required type="password" maxlength="270" placeholder="github_pat_…" autocomplete="off" spellcheck="false"><small>Used only for this request. Choose your target repository and grant Contents read/write permission.</small></label>
+      <div class="publish-links"><a href="https://github.com/new" target="_blank" rel="noopener noreferrer">Create repository ↗</a><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">Create fine-grained token ↗</a></div>
+      <details class="publish-source"><summary id="publish-file-summary">Source files to publish</summary><ul id="publish-files"></ul></details>
+      <label class="test-consent"><input id="publish-confirm" type="checkbox" required><span>I reviewed the files, removed secrets and authorize sending this source to the selected repository.</span></label>
+      <label class="test-consent"><input id="publish-public" type="checkbox"><span>Allow publishing if the repository is public.<small>Leave unchecked when testing with a private repository.</small></span></label>
+      <p class="error" id="publish-error" role="alert"></p>
+      <div class="dialog-buttons"><button class="secondary" id="publish-cancel" type="button">Cancel</button><button class="primary" id="publish-submit" type="submit">Create GitHub branch →</button></div>
+    </form>
+  </dialog>
+  <div id="toast" role="status" hidden></div>
+</body>
+</html>
